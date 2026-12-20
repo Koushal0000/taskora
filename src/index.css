@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme {
+  --color-indigo-primary: #4f46e5;
+  --color-indigo-hover: #4338ca;
+  --color-violet-rich: #7c3aed;
+  --color-lavender-soft: #eef2ff;
+  --color-page: #f8f9fc;
+  --color-card: #ffffff;
+  --color-ink-primary: #0f172a;
+  --color-ink-secondary: #64748b;
+  --color-success: #10b981;
+  --color-error: #ef4444;
+  --color-border-subtle: #e2e8f0;
+
+  --font-heading: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+  --shadow-card-hover: 0 4px 12px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(79, 70, 229, 0.06);
+  --shadow-modal: 0 20px 50px -12px rgba(15, 23, 42, 0.22), 0 4px 16px -4px rgba(15, 23, 42, 0.08);
+  --shadow-toast: 0 12px 30px -6px rgba(15, 23, 42, 0.16), 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-page);
+    color: var(--color-ink-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-page);
+    color: var(--color-ink-primary);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+
+  button,
+  [role="button"],
+  [role="tab"],
+  input[type="checkbox"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Custom utility styles for subtle motion & micro-interactions */
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalScaleIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes taskEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes taskExit {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+}
+
+@keyframes checkPop {
+  0% {
+    transform: scale(0.82);
+  }
+  55% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-backdrop-in {
+  animation: backdropFadeIn 180ms ease-out forwards;
+}
+
+.animate-modal-in {
+  animation: modalScaleIn 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-task-in {
+  animation: taskEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-task-out {
+  animation: taskExit 180ms ease-in forwards;
+  pointer-events: none;
+}
+
+.animate-check-pop {
+  animation: checkPop 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-toast-in {
+  animation: toastSlideIn 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle decorative grain-free geometric texture for welcome banner */
+.banner-gradient {
+  background: linear-gradient(128deg, #4f46e5 0%, #5b45ea 52%, #7c3aed 100%);
+}
+
+/* Accessible focus ring helper */
+.focus-ring {
+  outline: none;
+}
+
+.focus-ring:focus-visible {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #4f46e5;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
